@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrowserFrame } from "@/components/projects/BrowserFrame";
-import { ConceptNotice } from "@/components/projects/ConceptNotice";
 import { PhoneFrame } from "@/components/projects/PhoneFrame";
+import { StatusBadge } from "@/components/projects/ProjectBadge";
 import { ProjectCapture } from "@/components/projects/ProjectCapture";
 import { ProjectLink } from "@/components/projects/ProjectLink";
 import { SitePreview } from "@/components/projects/SitePreview";
@@ -15,6 +15,7 @@ import {
   getNextProject,
   getProject,
   projects,
+  projectStatusLabels,
 } from "@/content/projects";
 import { contentColumns } from "@/lib/layout";
 import { baseOpenGraph, siteName } from "@/lib/metadata";
@@ -49,6 +50,26 @@ export async function generateMetadata({
 
 const headingStyles =
   "font-display text-2xl leading-heading font-semibold tracking-heading";
+
+const noteStyles =
+  "mt-4 max-w-2xl leading-body tracking-body text-muted";
+const featureHeadingStyles =
+  "mt-8 text-sm leading-label font-medium text-accent";
+
+function FeatureList({ features }: { features: string[] }) {
+  return (
+    <ul className="mt-4 border-t border-border">
+      {features.map((feature) => (
+        <li
+          key={feature}
+          className="border-b border-border py-4 leading-body tracking-body text-muted"
+        >
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default async function ProjectPage({
   params,
@@ -85,7 +106,9 @@ export default async function ProjectPage({
           <h1 className="mt-6 font-display text-5xl leading-title font-bold tracking-title text-balance sm:text-7xl lg:text-8xl">
             {project.title}
           </h1>
-          {project.isConcept && <ConceptNotice className="mt-8 max-w-2xl" />}
+          {project.status === "in-development" && (
+            <StatusBadge status={project.status} className="mt-8" />
+          )}
         </Reveal>
 
         {/* fade={false}: a capa é o maior elemento da página (LCP). */}
@@ -105,6 +128,10 @@ export default async function ProjectPage({
               <div>
                 <dt className="text-muted">Categoria</dt>
                 <dd className="mt-1">{project.category}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Status</dt>
+                <dd className="mt-1">{projectStatusLabels[project.status]}</dd>
               </div>
               {project.year && (
                 <div>
@@ -141,16 +168,16 @@ export default async function ProjectPage({
             </section>
             <section>
               <h2 className={headingStyles}>Principais funcionalidades</h2>
-              <ul className="mt-4 border-t border-border">
-                {project.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="border-b border-border py-4 leading-body tracking-body text-muted"
-                  >
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              {project.upcomingFeatures ? (
+                <>
+                  <h3 className={featureHeadingStyles}>Implementadas</h3>
+                  <FeatureList features={project.features} />
+                  <h3 className={featureHeadingStyles}>Em desenvolvimento</h3>
+                  <FeatureList features={project.upcomingFeatures} />
+                </>
+              ) : (
+                <FeatureList features={project.features} />
+              )}
             </section>
           </div>
         </div>
@@ -159,6 +186,9 @@ export default async function ProjectPage({
           <h2 id="galeria-titulo" className={headingStyles}>
             Galeria
           </h2>
+          {project.galleryNote && (
+            <p className={noteStyles}>{project.galleryNote}</p>
+          )}
           <div className="mt-8 space-y-8">
             {desktopImages.map((image) => (
               <Reveal key={image.src}>
@@ -170,10 +200,16 @@ export default async function ProjectPage({
                 </BrowserFrame>
               </Reveal>
             ))}
+            {project.responsiveNote && (
+              <div className="pt-8">
+                <h3 className={headingStyles}>Responsividade</h3>
+                <p className={noteStyles}>{project.responsiveNote}</p>
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-4 sm:gap-8 md:ml-auto md:w-3/4">
               {mobileImages.map((image) => (
                 <Reveal key={image.src}>
-                  <PhoneFrame>
+                  <PhoneFrame statusBarColor={project.statusBarColor}>
                     <ProjectCapture
                       image={image}
                       sizes="(min-width: 768px) 400px, 50vw"

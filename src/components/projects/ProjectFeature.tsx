@@ -1,9 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { BrowserFrame } from "@/components/projects/BrowserFrame";
-import { ConceptNotice } from "@/components/projects/ConceptNotice";
 import { PhoneFrame } from "@/components/projects/PhoneFrame";
-import { ProjectBadge } from "@/components/projects/ProjectBadge";
+import { ProjectBadges } from "@/components/projects/ProjectBadge";
 import { ProjectCapture } from "@/components/projects/ProjectCapture";
 import { ProjectLink } from "@/components/projects/ProjectLink";
 import { Button, ButtonIcon } from "@/components/ui/Button";
@@ -29,8 +28,10 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
 
   return (
     <article
+      // grid-cols-1 limita a coluna à largura da tela. Sem ele, o texto sem
+      // quebra da barra da moldura alargaria o card em telas estreitas.
       className={cn(
-        "group grid gap-8 lg:items-center lg:gap-12",
+        "group grid grid-cols-1 gap-8 lg:items-center lg:gap-12",
         isReversed
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
           : "lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]",
@@ -66,6 +67,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
 
           {mobileCapture && (
             <PhoneFrame
+              statusBarColor={project.statusBarColor}
               className={cn(
                 lift,
                 "absolute bottom-0 hidden w-[22%] group-hover:-translate-y-2.5 sm:block",
@@ -105,9 +107,8 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
             {project.title}
           </Link>
         </h3>
-        <ProjectBadge isConcept={project.isConcept} className="mt-4" />
+        <ProjectBadges project={project} className="mt-4" />
         <p className="mt-6 leading-body tracking-body text-muted">{project.summary}</p>
-        {project.isConcept && <ConceptNotice className="mt-6" />}
         <ul aria-label="Destaques" className="mt-6 flex flex-wrap gap-2">
           {project.highlights.map((highlight) => (
             <li

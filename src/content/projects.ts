@@ -2,54 +2,62 @@ export type ProjectImage = {
   src: string;
   alt: string;
   device: "desktop" | "mobile";
+  // Tamanho real do arquivo, quando difere do padrão em ProjectCapture.
+  size?: { width: number; height: number };
+};
+
+export type ProjectCategory = "Projeto para cliente" | "Plataforma web";
+
+export type ProjectStatus = "published" | "in-development";
+
+export const projectStatusLabels: Record<ProjectStatus, string> = {
+  published: "Publicado",
+  "in-development": "Em desenvolvimento",
 };
 
 export type Project = {
   slug: string;
   title: string;
-  category: string;
+  category: ProjectCategory;
+  status: ProjectStatus;
   summary: string;
   context: string;
   objective: string;
+  // Só o que já funciona. O que falta fica em `upcomingFeatures`.
   features: string[];
+  upcomingFeatures?: string[];
   // Versões curtas de `features`, exibidas como etiquetas no card da home.
   highlights: string[];
   cover: ProjectImage;
   gallery: ProjectImage[];
-  // Conceitos independentes exibem o aviso `conceptNotice`.
-  isConcept: boolean;
+  // Textos opcionais da galeria: aviso inicial e apresentação das telas mobile.
+  galleryNote?: string;
+  responsiveNote?: string;
+  // Cor do topo das capturas mobile. Use quando a câmera da moldura cobrir
+  // algum elemento (ver PhoneFrame).
+  statusBarColor?: string;
   // Omitidos até haver confirmação: não preencha com estimativas.
   year?: string;
   technologies?: string[];
-  // Conceitos não apontam para os sites publicados, que usam marcas reais.
+  // Só para projetos publicados.
   url?: string;
   hasPreview?: boolean;
 };
 
-const clientCategory = "Projeto para cliente";
-const conceptCategory = "Estudo de caso / Conceito de site";
-
-export const projectBadges = {
-  client: "Projeto para cliente",
-  concept: "Conceito independente",
-};
-
-// Texto da barra de endereço das molduras. Conceitos nunca mostram domínio,
-// para não sugerir um site real.
+// Texto da barra de endereço das molduras. Sem site publicado, não mostra
+// domínio.
 export function getFrameLabel(project: Project) {
   return project.url
     ? new URL(project.url).hostname.replace(/^www\./, "")
-    : "conceito — site fictício";
+    : "em desenvolvimento";
 }
-
-export const conceptNotice =
-  "Conceito independente, desenvolvido por iniciativa própria. Não é um site oficial e não foi contratado nem aprovado por nenhuma empresa. Nome, marca e conteúdo exibidos nas imagens são fictícios.";
 
 export const projects: Project[] = [
   {
     slug: "arena-futmais",
     title: "Arena Futmais",
-    category: clientCategory,
+    category: "Projeto para cliente",
+    status: "published",
     summary:
       "Site de uma arena de futebol society, com estrutura, eventos, galeria, horários e agendamento pelo WhatsApp.",
     context:
@@ -92,101 +100,95 @@ export const projects: Project[] = [
         device: "mobile",
       },
     ],
-    isConcept: false,
     url: "https://arenafutmais.com.br/",
     hasPreview: true,
   },
   {
-    slug: "conceito-loja",
-    title: "Conceito para loja de materiais",
-    category: conceptCategory,
+    slug: "medeiros-climatizacao",
+    title: "Medeiros Climatização",
+    category: "Plataforma web",
+    status: "in-development",
     summary:
-      "Conceito de site para uma loja de materiais de construção, com categorias, vitrine de produtos e consulta pelo WhatsApp.",
+      "Plataforma web para uma empresa de climatização, com apresentação de serviços, agendamentos, autenticação, área do cliente e painel administrativo. A solicitação de orçamentos está em desenvolvimento.",
     context:
-      "Estudo desenvolvido por iniciativa própria sobre como uma loja de materiais de construção pode apresentar seus produtos na web.",
+      "Plataforma em desenvolvimento para a Medeiros Climatização, que oferece instalação, manutenção, limpeza e conserto de ar-condicionado.",
     objective:
-      "Organizar os produtos por categoria e levar o visitante a consultar a disponibilidade pelo WhatsApp, sem exibir preços ou estoque.",
+      "Reunir em um só lugar a apresentação dos serviços, a solicitação de orçamentos e os agendamentos, com uma área para o cliente e um painel para a empresa.",
     features: [
-      "Categorias de produtos",
-      "Vitrine com filtros por categoria",
-      "Consulta de produto pelo WhatsApp",
-      "Navegação por seções em uma única página",
+      "Apresentação da empresa e dos serviços",
+      "Solicitação de agendamento com data de preferência",
+      "Definição e confirmação do horário pela empresa",
+      "Cadastro, login e recuperação de senha",
+      "Área do cliente para acompanhar as solicitações",
+      "Painel administrativo para gerenciar as solicitações",
     ],
-    highlights: ["Categorias", "Vitrine com filtros", "WhatsApp"],
+    upcomingFeatures: [
+      "Solicitação de orçamentos pelo site",
+      "Edição dos dados da conta pelo cliente",
+    ],
+    highlights: [
+      "Agendamentos",
+      "Autenticação",
+      "Área do cliente",
+      "Painel administrativo",
+    ],
     cover: {
-      src: "/projects/conceito-loja/cover.webp",
-      alt: "Abertura do conceito de site para loja de materiais, com a marca fictícia Loja Modelo.",
+      src: "/projects/medeiros-climatizacao/cover.webp",
+      alt: "Seção da página inicial da Medeiros Climatização com as quatro etapas do pedido ao atendimento.",
       device: "desktop",
+      size: { width: 1408, height: 880 },
     },
     gallery: [
       {
-        src: "/projects/conceito-loja/desktop-2.webp",
-        alt: "Vitrine de produtos demonstrativos com filtros por categoria.",
+        src: "/projects/medeiros-climatizacao/desktop-2.webp",
+        alt: "Página de serviços, com instalação, manutenção, limpeza e higienização, e conserto.",
         device: "desktop",
+        size: { width: 1440, height: 900 },
       },
       {
-        src: "/projects/conceito-loja/desktop-3.webp",
-        alt: "Seção de categorias de produtos do conceito.",
+        src: "/projects/medeiros-climatizacao/desktop-3.webp",
+        alt: "Tela de login, com campos de e-mail e senha e os recursos da área do cliente.",
         device: "desktop",
+        size: { width: 1440, height: 900 },
       },
       {
-        src: "/projects/conceito-loja/mobile-1.webp",
-        alt: "Abertura do conceito de loja em tela de celular.",
-        device: "mobile",
+        src: "/projects/medeiros-climatizacao/desktop-4.webp",
+        alt: "Topo da área do cliente, com o botão de nova solicitação e o próximo atendimento confirmado.",
+        device: "desktop",
+        size: { width: 1280, height: 438 },
       },
       {
-        src: "/projects/conceito-loja/mobile-2.webp",
-        alt: "Vitrine de produtos do conceito em tela de celular.",
+        src: "/projects/medeiros-climatizacao/desktop-5.webp",
+        alt: "Trecho do painel administrativo, com indicadores e o início da lista de solicitações pendentes.",
+        device: "desktop",
+        size: { width: 1280, height: 322 },
+      },
+      {
+        src: "/projects/medeiros-climatizacao/mobile-1.webp",
+        alt: "Abertura da página inicial da Medeiros Climatização em tela de celular.",
         device: "mobile",
+        size: { width: 390, height: 844 },
+      },
+      {
+        src: "/projects/medeiros-climatizacao/mobile-2.webp",
+        alt: "Área do cliente em tela de celular, com o próximo atendimento confirmado.",
+        device: "mobile",
+        size: { width: 390, height: 844 },
       },
     ],
-    isConcept: true,
-  },
-  {
-    slug: "conceito-climatizacao",
-    title: "Conceito para climatização",
-    category: conceptCategory,
-    summary:
-      "Conceito de site para uma empresa de climatização e refrigeração, com serviços, documentação técnica e pedido de orçamento pelo WhatsApp.",
-    context:
-      "Estudo desenvolvido por iniciativa própria sobre como uma empresa de climatização e refrigeração pode apresentar seus serviços na web.",
-    objective:
-      "Explicar os serviços e as etapas de trabalho, destacar a documentação técnica e levar o visitante ao pedido de orçamento pelo WhatsApp.",
-    features: [
-      "Apresentação de dez serviços",
-      "Etapas de trabalho, do projeto à manutenção",
-      "Seção de documentação técnica (PMOC e Laudo TRT)",
-      "Pedido de orçamento pelo WhatsApp",
+    galleryNote:
+      "Recortes de capturas reais do projeto. A área do cliente e o painel administrativo mostram dados de teste.",
+    responsiveNote:
+      "No celular, o conteúdo fica em uma coluna e a navegação passa para um menu. Abaixo, a página inicial e a área do cliente.",
+    statusBarColor: "#12314d",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
     ],
-    highlights: ["Dez serviços", "Documentação técnica", "Orçamento pelo WhatsApp"],
-    cover: {
-      src: "/projects/conceito-climatizacao/cover.webp",
-      alt: "Abertura do conceito de site para climatização e refrigeração, com a marca fictícia Modelo.",
-      device: "desktop",
-    },
-    gallery: [
-      {
-        src: "/projects/conceito-climatizacao/desktop-2.webp",
-        alt: "Grade de serviços do conceito de climatização.",
-        device: "desktop",
-      },
-      {
-        src: "/projects/conceito-climatizacao/desktop-3.webp",
-        alt: "Seção de documentação técnica do conceito de climatização.",
-        device: "desktop",
-      },
-      {
-        src: "/projects/conceito-climatizacao/mobile-1.webp",
-        alt: "Abertura do conceito de climatização em tela de celular.",
-        device: "mobile",
-      },
-      {
-        src: "/projects/conceito-climatizacao/mobile-2.webp",
-        alt: "Lista de serviços do conceito de climatização em tela de celular.",
-        device: "mobile",
-      },
-    ],
-    isConcept: true,
   },
 ];
 

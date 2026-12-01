@@ -33,7 +33,7 @@ export function ProjectCapture({
       fetchPriority={fetchPriority}
       loading={fetchPriority === "high" ? "eager" : undefined}
       className={cn("h-auto w-full", className)}
-      {...dimensions[image.device]}
+      {...(image.size ?? dimensions[image.device])}
     />
   );
 }

@@ -12,7 +12,7 @@ export function Projects() {
           id="projetos-titulo"
           eyebrow="03 — Projetos"
           title="Projetos"
-          description="Um site desenvolvido para cliente e dois conceitos independentes."
+          description="Conheça alguns dos projetos que desenvolvo, transformando ideias em soluções digitais."
         />
       </Reveal>
       <div className="mt-16 space-y-24 md:mt-24 md:space-y-36">
