@@ -1,11 +1,5 @@
 // Cada chave corresponde a um ícone Lucide em Services.tsx.
-export type ServiceIcon =
-  | "layout-template"
-  | "globe"
-  | "layers"
-  | "cloud"
-  | "braces"
-  | "workflow";
+export type ServiceIcon = "globe" | "layers" | "braces" | "workflow";
 
 export type Service = {
   title: string;
@@ -16,43 +10,30 @@ export type Service = {
 export const servicesIntro =
   "Do site institucional ao sistema completo: soluções web sob medida, do frontend ao backend.";
 
+// Os mesmos quatro serviços divulgados no Instagram da Medeiros Dev.
 export const services: Service[] = [
   {
-    title: "Landing Pages",
+    title: "Sites e Landing Pages",
     description:
-      "Páginas modernas, responsivas e personalizadas para apresentar negócios, produtos e serviços.",
-    icon: "layout-template",
-  },
-  {
-    title: "Sites Institucionais",
-    description:
-      "Sites profissionais para empresas, com identidade visual, conteúdo personalizado e integração com canais de contato.",
+      "Desenvolvimento de sites institucionais, páginas de vendas, portfólios e landing pages responsivas, com foco em desempenho e presença digital.",
     icon: "globe",
   },
   {
-    title: "Sistemas Web Completos",
+    title: "Sistemas Web e Plataformas",
     description:
-      "Desenvolvimento de aplicações com frontend, backend, banco de dados, autenticação e regras de negócio.",
+      "Desenvolvimento de sistemas personalizados, plataformas digitais, painéis administrativos e soluções para gerenciamento de negócios.",
     icon: "layers",
-  },
-  {
-    title: "Plataformas SaaS",
-    description:
-      "Criação de plataformas web com gestão de usuários, assinaturas e funcionalidades adaptadas ao modelo de negócio.",
-    icon: "cloud",
   },
   {
     title: "APIs e Integrações",
     description:
-      "Desenvolvimento de APIs REST, integração entre sistemas, bancos de dados e serviços externos.",
+      "Desenvolvimento de APIs e integração entre sistemas, serviços externos e bancos de dados.",
     icon: "braces",
   },
   {
     title: "Automações e Soluções Personalizadas",
     description:
-      "Automação de processos e desenvolvimento de funcionalidades sob medida para diferentes necessidades.",
+      "Automatização de processos, redução de tarefas manuais e desenvolvimento de soluções sob medida para cada negócio.",
     icon: "workflow",
   },
 ];
-
-export const servicesAction = { label: "Entrar em contato", href: "/#contato" };

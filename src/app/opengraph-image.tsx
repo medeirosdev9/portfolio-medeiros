@@ -1,8 +1,15 @@
 import { ImageResponse } from "next/og";
 import { person } from "@/content/site";
-import { AccentDot, OgFrame, loadOgFonts, ogColors, ogSize } from "@/lib/og";
+import {
+  AccentDot,
+  OgFrame,
+  loadOgFonts,
+  ogColors,
+  ogRole,
+  ogSize,
+} from "@/lib/og";
 
-export const alt = `${person.name} — ${person.role}`;
+export const alt = `${person.name} — ${ogRole}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -13,7 +20,7 @@ export default async function Image() {
   return new ImageResponse(
     (
       <OgFrame
-        footerStart={person.role}
+        footerStart={ogRole}
         footerEnd="Portfólio · Projetos · Contato"
       >
         <div

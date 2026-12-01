@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { BrandLogo } from "@/components/icons/BrandLogo";
+import { SocialIcon } from "@/components/icons/SocialIcon";
 import { Container } from "@/components/ui/Container";
 import { brand, person, socialLinks } from "@/content/site";
 
@@ -23,10 +23,10 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <Container className="py-16 md:py-20">
-        <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Logo className="h-6" />
-            <p className="mt-6 text-sm leading-label font-medium">
+            <p className="mt-6 text-sm leading-label font-medium text-balance">
               {person.name}
               <span className="text-muted"> · {person.role}</span>
             </p>
@@ -38,9 +38,10 @@ export function Footer() {
           </div>
 
           <nav aria-label="Rodapé">
-            {/* md:-mb-2 compensa o py-2 para alinhar a base dos links com a
+            {/* Com quatro links, as duas colunas só cabem a partir de 1024px.
+                lg:-mb-2 compensa o py-2 para alinhar a base dos links com a
                 última linha ao lado. */}
-            <ul className="flex flex-col md:-mb-2 md:flex-row md:gap-10">
+            <ul className="flex flex-col md:flex-row md:gap-10 lg:-mb-2">
               {socialLinks.map(({ label, url, icon }) => (
                 <li key={label}>
                   {url ? (
@@ -51,7 +52,10 @@ export function Footer() {
                       className={linkStyles}
                     >
                       {icon && (
-                        <BrandLogo name={icon} className="size-4 shrink-0" />
+                        <SocialIcon
+                          name={icon}
+                          className="size-5 shrink-0 text-accent"
+                        />
                       )}
                       {label}
                       <span className="sr-only">(abre em nova aba)</span>
@@ -67,7 +71,7 @@ export function Footer() {
                 <Link href="/#contato" className={linkStyles}>
                   <MessageCircle
                     aria-hidden
-                    className="size-4 shrink-0"
+                    className="size-5 shrink-0 text-accent"
                   />
                   Contato
                 </Link>

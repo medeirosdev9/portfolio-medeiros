@@ -1,34 +1,28 @@
 import {
-  ArrowDownRight,
   Braces,
-  Cloud,
   Globe,
-  Layers3,
-  LayoutTemplate,
+  Layers,
   type LucideIcon,
   Workflow,
 } from "lucide-react";
-import { Button, ButtonIcon } from "@/components/ui/Button";
+import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import {
   type ServiceIcon,
   services,
-  servicesAction,
   servicesIntro,
 } from "@/content/services";
 
 const icons: Record<ServiceIcon, LucideIcon> = {
-  "layout-template": LayoutTemplate,
   globe: Globe,
-  layers: Layers3,
-  cloud: Cloud,
+  layers: Layers,
   braces: Braces,
   workflow: Workflow,
 };
 
-// Grade de 1, 2 ou 3 colunas. As bordas são compartilhadas: a lista desenha
+// Grade de 1 ou 2 colunas (2×2), sem espaços vazios. As bordas são compartilhadas: a lista desenha
 // topo e esquerda, cada card desenha direita e base.
 export function Services() {
   return (
@@ -43,7 +37,7 @@ export function Services() {
       </Reveal>
 
       <Reveal className="mt-16 md:mt-24">
-        <ol className="grid border-t border-l border-border md:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid border-t border-l border-border md:grid-cols-2">
           {services.map(({ title, description, icon }, index) => {
             const Icon = icons[icon];
 
@@ -79,12 +73,7 @@ export function Services() {
       </Reveal>
 
       <Reveal className="mt-12">
-        <Button href={servicesAction.href}>
-          {servicesAction.label}
-          <ButtonIcon>
-            <ArrowDownRight aria-hidden className="size-4" />
-          </ButtonIcon>
-        </Button>
+        <QuoteButton />
       </Reveal>
     </SectionWrapper>
   );

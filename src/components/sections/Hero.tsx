@@ -1,9 +1,10 @@
 import { ArrowDownRight, MapPin } from "lucide-react";
 import { Button, ButtonIcon } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { QuoteButton } from "@/components/ui/QuoteButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { hero } from "@/content/hero";
-import { person } from "@/content/site";
+import { brand, person } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { contentColumns } from "@/lib/layout";
 
@@ -52,7 +53,10 @@ export function Hero() {
             />
 
             <div className="text-sm leading-label font-medium">
-              <p>{person.role}</p>
+              <p>
+                {person.role} ·{" "}
+                <span className="whitespace-nowrap">{brand.name}</span>
+              </p>
               <p className="mt-1 flex items-center gap-2 text-muted">
                 <MapPin
                   aria-hidden
@@ -67,12 +71,7 @@ export function Hero() {
                 {hero.description}
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <Button href={hero.primaryAction.href}>
-                  {hero.primaryAction.label}
-                  <ButtonIcon>
-                    <ArrowDownRight aria-hidden className="size-4" />
-                  </ButtonIcon>
-                </Button>
+                <QuoteButton />
                 <Button href={hero.secondaryAction.href} variant="secondary">
                   {hero.secondaryAction.label}
                   <ButtonIcon>

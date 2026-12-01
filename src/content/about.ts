@@ -21,9 +21,10 @@ const education: Education[] = [
 ];
 
 export const about = {
+  // O "." em laranja é adicionado pelo componente.
   headline:
-    "Sou desenvolvedor de software e estudante de Engenharia de Software.",
+    "Sou desenvolvedor de software e estudante de Engenharia de Software",
   description:
-    "Atuo no desenvolvimento de aplicações corporativas, sistemas web, APIs e automações, além de criar sites e experiências web para diferentes segmentos.",
+    "Atuo no desenvolvimento de aplicações corporativas e, por meio da Medeiros Dev, desenvolvo sites, sistemas web, APIs e automações personalizadas para transformar ideias em soluções digitais.",
   education,
 };

@@ -1,9 +1,9 @@
-import type { BrandLogoName } from "@/components/icons/brands/logos";
+import type { SocialIconName } from "@/components/icons/SocialIcon";
 
 // A pessoa é usada na apresentação, na autoria e nos dados estruturados.
 export const person = {
   name: "Gabriel Medeiros",
-  role: "Software Developer",
+  role: "Desenvolvedor de software",
 } as const;
 
 // Marca profissional.
@@ -34,23 +34,34 @@ export const navLinks: NavLink[] = [
 export type SocialLink = {
   label: string;
   url: string | null;
+  // Nos dados estruturados, separa os perfis da pessoa dos perfis da marca.
+  owner: "person" | "brand";
   // Exibido na seção Contato ao lado do nome da rede.
   handle?: string;
-  icon?: BrandLogoName;
+  icon?: SocialIconName;
 };
 
 // Com `url: null`, o rodapé mostra o item como "link pendente" e a seção
 // Contato o omite, em vez de exibir um link quebrado.
 export const socialLinks: SocialLink[] = [
   {
+    label: "Instagram",
+    url: "https://www.instagram.com/medeirosdevv/",
+    owner: "brand",
+    handle: "@medeirosdevv",
+    icon: "at-sign",
+  },
+  {
     label: "GitHub",
     url: "https://github.com/medeirosdev9",
+    owner: "person",
     handle: "medeirosdev9",
     icon: "github",
   },
   {
     label: "LinkedIn",
     url: "https://www.linkedin.com/in/gabriel-leite-medeiros-211b53354/",
+    owner: "person",
     handle: "gabriel-leite-medeiros",
     icon: "linkedin",
   },

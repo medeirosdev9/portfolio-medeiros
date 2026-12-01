@@ -14,6 +14,10 @@ export const ogColors = {
 
 export const ogSize = { width: 1200, height: 630 };
 
+// Texto fixo: as imagens de compartilhamento ainda usam a identidade anterior
+// e não acompanham `person.role` até serem substituídas.
+export const ogRole = "Software Developer";
+
 // TTFs estáticos (licença OFL) usados só no build; o site usa next/font.
 // A leitura é síncrona: com Cache Components, uma leitura assíncrona de
 // arquivo impediria que as imagens fossem geradas no build.

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/icons/BrandLogo";
+import { SocialIcon } from "@/components/icons/SocialIcon";
 import { Button, ButtonIcon } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
@@ -63,7 +64,10 @@ export function Contact() {
                   <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                     <span className="flex items-center gap-4 font-display text-2xl leading-heading font-semibold tracking-heading text-muted transition-colors duration-300 group-hover:text-foreground sm:text-3xl">
                       {icon && (
-                        <BrandLogo name={icon} className="size-6 shrink-0" />
+                        <SocialIcon
+                          name={icon}
+                          className="size-6 shrink-0 text-accent"
+                        />
                       )}
                       {label}
                     </span>

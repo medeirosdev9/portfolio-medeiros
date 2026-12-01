@@ -2,7 +2,14 @@ import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getProject, projects } from "@/content/projects";
 import { person } from "@/content/site";
-import { AccentDot, OgFrame, loadOgFonts, ogColors, ogSize } from "@/lib/og";
+import {
+  AccentDot,
+  OgFrame,
+  loadOgFonts,
+  ogColors,
+  ogRole,
+  ogSize,
+} from "@/lib/og";
 
 export const alt = `Projeto do portfólio de ${person.name}`;
 export const size = ogSize;
@@ -30,7 +37,7 @@ export default async function Image({
             <AccentDot />
           </span>
         }
-        footerEnd={person.role}
+        footerEnd={ogRole}
       >
         <div style={{ display: "flex", fontSize: 30, color: ogColors.accent }}>
           {project.category}

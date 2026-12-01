@@ -2,8 +2,8 @@ import { brand } from "@/content/site";
 
 export const hero = {
   description:
-    "Desenvolvedor de software com atuação em aplicações web, sistemas completos, APIs e automações. Estudante de Engenharia de Software.",
+    "Transformo ideias em soluções digitais. Desenvolvo sites, sistemas web, APIs e automações sob medida para o seu negócio.",
   location: brand.location,
-  primaryAction: { label: "Ver projetos", href: "/#projetos" },
-  secondaryAction: { label: "Entrar em contato", href: "/#contato" },
+  // A ação principal é o QuoteButton (orçamento pelo WhatsApp).
+  secondaryAction: { label: "Ver projetos", href: "/#projetos" },
 } as const;

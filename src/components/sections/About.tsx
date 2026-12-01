@@ -17,6 +17,7 @@ export function About() {
       <Reveal>
         <StatementHeading id="sobre-titulo" eyebrow="01 — Sobre">
           {about.headline}
+          <span className="text-accent">.</span>
         </StatementHeading>
       </Reveal>
 
