@@ -16,8 +16,8 @@ import {
   getProject,
   projects,
 } from "@/content/projects";
-import { site } from "@/content/site";
-import { baseOpenGraph } from "@/lib/metadata";
+import { contentColumns } from "@/lib/layout";
+import { baseOpenGraph, siteName } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -40,16 +40,15 @@ export async function generateMetadata({
     openGraph: {
       ...baseOpenGraph,
       type: "article",
-      title: `${project.title} | ${site.name}`,
+      title: `${project.title} | ${siteName}`,
       description: project.summary,
       url: path,
     },
   };
 }
 
-const headingStyles = "font-display text-2xl font-semibold tracking-tight";
-const gridStyles =
-  "grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]";
+const headingStyles =
+  "font-display text-2xl leading-heading font-semibold tracking-heading";
 
 export default async function ProjectPage({
   params,
@@ -73,17 +72,17 @@ export default async function ProjectPage({
       <Container className="py-12 md:py-16">
         <Link
           href="/#projetos"
-          className="inline-flex items-center gap-3 py-2 text-sm tracking-wide text-muted transition-colors duration-300 hover:text-foreground"
+          className="inline-flex items-center gap-3 py-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground"
         >
           <ArrowLeft aria-hidden className="size-4" />
           Voltar aos projetos
         </Link>
 
         <Reveal className="mt-12 md:mt-16">
-          <p className="text-sm tracking-wide text-accent">
+          <p className="text-sm leading-label font-medium text-accent">
             {project.category}
           </p>
-          <h1 className="mt-6 font-display text-5xl font-bold tracking-tight text-balance sm:text-7xl lg:text-8xl">
+          <h1 className="mt-6 font-display text-5xl leading-title font-bold tracking-title text-balance sm:text-7xl lg:text-8xl">
             {project.title}
           </h1>
           {project.isConcept && <ConceptNotice className="mt-8 max-w-2xl" />}
@@ -100,8 +99,8 @@ export default async function ProjectPage({
           </BrowserFrame>
         </Reveal>
 
-        <div className={`${gridStyles} mt-16 md:mt-24`}>
-          <aside className="text-sm leading-6 tracking-wide">
+        <div className={`${contentColumns} mt-16 gap-10 md:mt-24`}>
+          <aside className="text-sm leading-label font-medium">
             <dl className="space-y-6">
               <div>
                 <dt className="text-muted">Categoria</dt>
@@ -130,13 +129,13 @@ export default async function ProjectPage({
           <div className="max-w-2xl space-y-12">
             <section>
               <h2 className={headingStyles}>Contexto</h2>
-              <p className="mt-4 text-lg leading-8 text-muted">
+              <p className="mt-4 text-lg leading-body tracking-body text-muted">
                 {project.context}
               </p>
             </section>
             <section>
               <h2 className={headingStyles}>Objetivo</h2>
-              <p className="mt-4 text-lg leading-8 text-muted">
+              <p className="mt-4 text-lg leading-body tracking-body text-muted">
                 {project.objective}
               </p>
             </section>
@@ -146,7 +145,7 @@ export default async function ProjectPage({
                 {project.features.map((feature) => (
                   <li
                     key={feature}
-                    className="border-b border-border py-4 text-muted"
+                    className="border-b border-border py-4 leading-body tracking-body text-muted"
                   >
                     {feature}
                   </li>
@@ -206,7 +205,7 @@ export default async function ProjectPage({
         >
           <Link
             href="/#projetos"
-            className="inline-flex items-center gap-3 py-2 text-sm tracking-wide text-muted transition-colors duration-300 hover:text-foreground"
+            className="inline-flex items-center gap-3 py-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground"
           >
             <ArrowLeft aria-hidden className="size-4" />
             Voltar aos projetos
@@ -215,10 +214,10 @@ export default async function ProjectPage({
             href={`/projetos/${nextProject.slug}`}
             className="group md:text-right"
           >
-            <span className="block text-sm tracking-wide text-muted">
+            <span className="block text-sm leading-label font-medium text-muted">
               Próximo projeto
             </span>
-            <span className="mt-3 inline-flex items-center gap-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            <span className="mt-3 inline-flex items-center gap-4 font-display text-3xl leading-heading font-semibold tracking-heading sm:text-4xl">
               {nextProject.title}
               <ArrowRight
                 aria-hidden

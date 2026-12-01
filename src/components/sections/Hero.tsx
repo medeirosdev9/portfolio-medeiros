@@ -3,9 +3,11 @@ import { Button, ButtonIcon } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { hero } from "@/content/hero";
-import { site } from "@/content/site";
+import { person } from "@/content/site";
+import { cn } from "@/lib/cn";
+import { contentColumns } from "@/lib/layout";
 
-const [firstName, lastName] = site.name.split(" ");
+const [firstName, lastName] = person.name.split(" ");
 
 // A coluna de texto e o recuo do sobrenome seguem a grade do SectionHeading.
 export function Hero() {
@@ -19,7 +21,7 @@ export function Hero() {
       <Container className="relative flex flex-1 flex-col justify-between gap-16 py-12 md:gap-12">
         {/* fade={false}: o nome é o maior elemento da tela (LCP) e aparece
             desde o primeiro quadro; só o deslocamento é animado. */}
-        <h1 className="font-display text-[clamp(3.5rem,17vw,6.5rem)] leading-[0.95] font-bold tracking-tight md:text-[clamp(5rem,min(13vw,22svh),10rem)]">
+        <h1 className="font-display text-[clamp(3.5rem,17vw,6.5rem)] leading-title font-bold tracking-title md:text-[clamp(5rem,min(13vw,22svh),10rem)]">
           <Reveal as="span" fade={false} className="block">
             {firstName}
           </Reveal>{" "}
@@ -37,27 +39,31 @@ export function Hero() {
         {/* fade={false}: no celular, a descrição é o maior elemento da tela
             (LCP) e precisa estar visível já no HTML inicial. */}
         <Reveal fade={false} delay={0.25}>
-          <div className="relative grid gap-8 border-t border-border pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10">
+          <div
+            className={cn(
+              contentColumns,
+              "relative gap-8 border-t border-border pt-8 md:gap-10",
+            )}
+          >
             {/* Linha laranja desenhada sobre a divisória, na largura da 1ª coluna. */}
             <span
               aria-hidden
               className="absolute -top-px left-0 h-px w-1/4 origin-left animate-draw-x bg-accent motion-reduce:animate-none md:w-[calc((100%-2.5rem)/4)]"
             />
 
-            <div className="text-sm leading-6 tracking-wide">
-              <p>{site.role}</p>
+            <div className="text-sm leading-label font-medium">
+              <p>{person.role}</p>
               <p className="mt-1 flex items-center gap-2 text-muted">
                 <MapPin
                   aria-hidden
                   className="size-4 shrink-0 text-accent"
-                  strokeWidth={1.5}
                 />
                 {hero.location}
               </p>
             </div>
 
             <div>
-              <p className="max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">
+              <p className="max-w-2xl text-lg leading-body tracking-body text-muted md:text-xl">
                 {hero.description}
               </p>
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">

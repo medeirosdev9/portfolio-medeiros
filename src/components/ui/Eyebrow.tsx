@@ -6,7 +6,7 @@ export function Eyebrow({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(
-        "flex items-center gap-2.5 text-sm tracking-wide text-accent before:size-1.5 before:shrink-0 before:bg-accent before:content-['']",
+        "flex items-center gap-2.5 text-sm leading-label font-medium text-accent before:size-1.5 before:shrink-0 before:bg-accent before:content-['']",
         className,
       )}
       {...props}

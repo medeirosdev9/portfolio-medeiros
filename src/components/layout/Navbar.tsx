@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
-import { navLinks, site } from "@/content/site";
+import { navLinks, person } from "@/content/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
 const MOBILE_MENU_ID = "menu-mobile";
@@ -55,8 +55,8 @@ export function Navbar() {
         <Container className="flex h-16 items-center justify-between md:h-20">
           <Link
             href="/#inicio"
-            aria-label={`GM. ${site.name}, ir para o início`}
-            className="font-display text-2xl font-bold tracking-tight"
+            aria-label={`GM. ${person.name}, ir para o início`}
+            className="font-display text-2xl font-bold tracking-title"
             onClick={() => setIsOpen(false)}
           >
             GM<span className="text-accent">.</span>
@@ -69,7 +69,7 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     aria-current={currentFor(link.href)}
-                    className="group relative block py-2 text-sm tracking-wide text-muted transition-colors duration-300 hover:text-foreground aria-[current=location]:text-foreground"
+                    className="group relative block py-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground aria-[current=location]:text-foreground"
                   >
                     {link.label}
                     <span
@@ -93,9 +93,9 @@ export function Navbar() {
             onClick={() => setIsOpen((open) => !open)}
           >
             {isOpen ? (
-              <X aria-hidden className="size-6" strokeWidth={1.5} />
+              <X aria-hidden className="size-6" />
             ) : (
-              <Menu aria-hidden className="size-6" strokeWidth={1.5} />
+              <Menu aria-hidden className="size-6" />
             )}
           </button>
         </Container>
@@ -118,13 +118,13 @@ export function Navbar() {
                       <Link
                         href={link.href}
                         aria-current={currentFor(link.href)}
-                        className="flex items-baseline gap-6 py-4 font-display text-3xl font-semibold tracking-tight aria-[current=location]:text-accent sm:py-5 sm:text-4xl"
+                        className="flex items-baseline gap-6 py-4 font-display text-3xl font-semibold tracking-heading aria-[current=location]:text-accent sm:py-5 sm:text-4xl"
                         onClick={() => setIsOpen(false)}
                       >
                         {/* Mesma numeração dos rótulos das seções (Início = 00). */}
                         <span
                           aria-hidden
-                          className="font-sans text-sm font-normal tracking-wide text-accent tabular-nums"
+                          className="font-sans text-sm font-medium tracking-normal text-accent tabular-nums"
                         >
                           {String(index).padStart(2, "0")}
                         </span>

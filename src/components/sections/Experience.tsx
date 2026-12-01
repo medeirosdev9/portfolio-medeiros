@@ -43,23 +43,23 @@ export function Experience() {
                   {isCurrent && (
                     <span className="absolute inset-0 animate-pulse-ring rounded-full border border-accent motion-reduce:hidden" />
                   )}
-                  <Icon className="size-[18px]" strokeWidth={1.5} />
+                  <Icon className="size-[18px]" />
                 </span>
 
                 <Reveal>
-                  <h3 className="pt-1 font-display text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+                  <h3 className="pt-1 font-display text-2xl leading-heading font-semibold tracking-heading text-balance sm:text-3xl">
                     {title}
                   </h3>
                   {label && (
-                    <p className="mt-2 text-sm tracking-wide text-accent">
+                    <p className="mt-2 text-sm leading-label font-medium text-accent">
                       {label}
                     </p>
                   )}
-                  <ul className="mt-6 grid gap-x-10 gap-y-3 border border-border bg-surface p-5 leading-7 text-muted sm:p-6 md:p-8 lg:grid-cols-2">
+                  <ul className="mt-6 grid gap-x-10 gap-y-3 border border-border bg-surface p-5 leading-body tracking-body text-muted sm:p-6 md:p-8 lg:grid-cols-2">
                     {activities.map((activity) => (
                       <li
                         key={activity}
-                        className="flex gap-3 before:mt-[11px] before:size-1.5 before:shrink-0 before:bg-accent/70 before:content-['']"
+                        className="flex gap-3 before:mt-[calc((1.55em-6px)/2)] before:size-1.5 before:shrink-0 before:bg-accent/70 before:content-['']"
                       >
                         {activity}
                       </li>

@@ -1,19 +1,19 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/content/site";
+import { person } from "@/content/site";
 import { AccentDot, OgFrame, loadOgFonts, ogColors, ogSize } from "@/lib/og";
 
-export const alt = `${site.name} — ${site.role}`;
+export const alt = `${person.name} — ${person.role}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
-const [firstName, lastName] = site.name.split(" ");
+const [firstName, lastName] = person.name.split(" ");
 
 // Mesma composição do Hero: nome em duas linhas, sobrenome recuado.
 export default async function Image() {
   return new ImageResponse(
     (
       <OgFrame
-        footerStart={site.role}
+        footerStart={person.role}
         footerEnd="Portfólio · Projetos · Contato"
       >
         <div

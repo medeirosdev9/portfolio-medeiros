@@ -58,18 +58,18 @@ export function Services() {
                   className="absolute -inset-x-px -top-px h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                 />
                 <span className="flex size-11 items-center justify-center border border-border text-muted transition-colors duration-300 group-hover:border-accent/45 group-hover:text-accent md:size-12">
-                  <Icon aria-hidden className="size-[22px]" strokeWidth={1.5} />
+                  <Icon aria-hidden className="size-[22px]" />
                 </span>
-                <h3 className="pr-8 font-display text-xl leading-tight font-semibold tracking-tight text-balance md:mt-10 md:pr-0 md:text-2xl">
+                <h3 className="pr-8 font-display text-xl leading-heading font-semibold tracking-heading text-balance md:mt-10 md:pr-0 md:text-2xl">
                   {title}
                 </h3>
                 <span
                   aria-hidden
-                  className="absolute top-6 right-5 text-[13px] tracking-wide text-accent tabular-nums md:top-8 md:right-8"
+                  className="absolute top-6 right-5 text-[13px] font-medium text-accent tabular-nums md:top-8 md:right-8"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <p className="col-span-full mt-4 text-[15px] leading-[26px] text-muted md:mt-3">
+                <p className="col-span-full mt-4 text-[15px] leading-body tracking-body text-muted md:mt-3">
                   {description}
                 </p>
               </li>

@@ -27,7 +27,7 @@ export function SitePreview({ title, url }: SitePreviewProps) {
 
   return (
     <div className="flex flex-col items-start gap-6 border border-border p-8 lg:flex-row lg:items-center lg:justify-between">
-      <p className="max-w-md leading-7 text-muted">
+      <p className="max-w-md leading-body tracking-body text-muted">
         Navegue pelo site publicado dentro desta página. O conteúdo vem do
         próprio site e pode mudar.
       </p>

@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getProject, projects } from "@/content/projects";
-import { site } from "@/content/site";
+import { person } from "@/content/site";
 import { AccentDot, OgFrame, loadOgFonts, ogColors, ogSize } from "@/lib/og";
 
-export const alt = `Projeto do portfólio de ${site.name}`;
+export const alt = `Projeto do portfólio de ${person.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -26,11 +26,11 @@ export default async function Image({
       <OgFrame
         footerStart={
           <span style={{ fontFamily: "Bricolage", letterSpacing: "-0.02em" }}>
-            {site.name}
+            {person.name}
             <AccentDot />
           </span>
         }
-        footerEnd={site.role}
+        footerEnd={person.role}
       >
         <div style={{ display: "flex", fontSize: 30, color: ogColors.accent }}>
           {project.category}

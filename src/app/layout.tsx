@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { site } from "@/content/site";
-import { baseOpenGraph, siteDescription, siteTitle } from "@/lib/metadata";
+import { person } from "@/content/site";
+import {
+  baseOpenGraph,
+  siteDescription,
+  siteName,
+  siteTitle,
+} from "@/lib/metadata";
 import { isIndexable, siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -12,8 +17,8 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
@@ -21,11 +26,11 @@ export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
     default: siteTitle,
-    template: `%s | ${site.name}`,
+    template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  authors: [{ name: site.name }],
-  creator: site.name,
+  authors: [{ name: person.name }],
+  creator: person.name,
   openGraph: {
     ...baseOpenGraph,
     title: siteTitle,
@@ -49,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${inter.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* Sem JavaScript, o Reveal não anima e o conteúdo ficaria invisível. */}

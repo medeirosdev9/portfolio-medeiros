@@ -1,42 +1,36 @@
 import { Cpu, GraduationCap, type LucideIcon } from "lucide-react";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
+import { StatementHeading } from "@/components/ui/StatementHeading";
 import { type Education, about } from "@/content/about";
 import { cn } from "@/lib/cn";
+import { contentGrid } from "@/lib/layout";
 
 const educationIcons: Record<Education["icon"], LucideIcon> = {
   "graduation-cap": GraduationCap,
   cpu: Cpu,
 };
 
-const gridStyles =
-  "grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10";
-
 export function About() {
   return (
     <SectionWrapper id="sobre" aria-labelledby="sobre-titulo">
       <Reveal>
-        <Eyebrow>01 — Sobre</Eyebrow>
-        <h2
-          id="sobre-titulo"
-          className="mt-8 max-w-5xl font-display text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl lg:text-7xl"
-        >
+        <StatementHeading id="sobre-titulo" eyebrow="01 — Sobre">
           {about.headline}
-        </h2>
+        </StatementHeading>
       </Reveal>
 
-      <Reveal delay={0.1} className={`${gridStyles} mt-12 md:mt-20`}>
-        <p className="max-w-2xl text-lg leading-8 text-muted md:col-start-2 md:text-xl md:leading-9">
+      <Reveal delay={0.1} className={`${contentGrid} mt-12 md:mt-20`}>
+        <p className="max-w-2xl text-lg leading-body tracking-body text-muted md:col-start-2 md:text-xl">
           {about.description}
         </p>
       </Reveal>
 
       <Reveal
         delay={0.15}
-        className={`${gridStyles} mt-16 border-t border-border pt-8 md:mt-24`}
+        className={`${contentGrid} mt-16 border-t border-border pt-8 md:mt-24`}
       >
-        <h3 className="text-sm tracking-wide text-muted md:pt-1">Formação</h3>
+        <h3 className="text-sm leading-label font-medium text-muted md:pt-1">Formação</h3>
         <ul className="grid gap-2 sm:grid-cols-2">
           {about.education.map(({ title, detail, status, icon }) => {
             const Icon = educationIcons[icon];
@@ -57,18 +51,18 @@ export function About() {
                       : "border-border text-muted",
                   )}
                 >
-                  <Icon aria-hidden className="size-[22px]" strokeWidth={1.5} />
+                  <Icon aria-hidden className="size-[22px]" />
                 </span>
                 {status && (
-                  <span className="absolute top-6 right-6 flex items-center gap-2 text-xs tracking-wide text-accent">
+                  <span className="absolute top-6 right-6 flex items-center gap-2 text-xs leading-label font-medium text-accent">
                     <span aria-hidden className="size-1.5 rounded-full bg-accent" />
                     {status}
                   </span>
                 )}
-                <p className="mt-8 font-display text-xl leading-tight font-semibold tracking-tight">
+                <p className="mt-8 font-display text-xl leading-heading font-semibold tracking-heading">
                   {title}
                 </p>
-                <p className="mt-2 text-sm leading-6 tracking-wide text-muted">
+                <p className="mt-2 text-sm leading-body tracking-body text-muted">
                   {detail}
                 </p>
               </li>

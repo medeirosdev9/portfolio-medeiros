@@ -88,13 +88,16 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
         delay={0.1}
         className={cn("max-w-2xl lg:max-w-none", isReversed && "lg:order-1")}
       >
+        {/* A Outfit variável tem formas sobrepostas. O preenchimento na cor do
+            fundo, pintado sobre o contorno, esconde as emendas e deixa visível
+            só a metade externa (1px) do traço de 2px. */}
         <p
           aria-hidden
-          className="font-display text-7xl leading-[0.8] font-bold tracking-tighter text-transparent tabular-nums transition-[-webkit-text-stroke-color] duration-500 [-webkit-text-stroke:1px_#3a3a3a] group-hover:[-webkit-text-stroke-color:var(--color-accent)] sm:text-8xl"
+          className="font-display text-7xl leading-[0.8] font-bold tracking-title text-background tabular-nums transition-[-webkit-text-stroke-color] duration-500 [paint-order:stroke_fill] [-webkit-text-stroke:2px_#3a3a3a] group-hover:[-webkit-text-stroke-color:var(--color-accent)] sm:text-8xl"
         >
           {String(index + 1).padStart(2, "0")}
         </p>
-        <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <h3 className="mt-6 font-display text-3xl leading-heading font-semibold tracking-heading text-balance sm:text-4xl">
           <Link
             href={href}
             className="decoration-accent decoration-1 underline-offset-8 hover:underline"
@@ -103,13 +106,13 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
           </Link>
         </h3>
         <ProjectBadge isConcept={project.isConcept} className="mt-4" />
-        <p className="mt-6 leading-7 text-muted">{project.summary}</p>
+        <p className="mt-6 leading-body tracking-body text-muted">{project.summary}</p>
         {project.isConcept && <ConceptNotice className="mt-6" />}
         <ul aria-label="Destaques" className="mt-6 flex flex-wrap gap-2">
           {project.highlights.map((highlight) => (
             <li
               key={highlight}
-              className="border border-border px-2.5 py-1 text-xs tracking-wide text-muted"
+              className="border border-border px-2.5 py-1 text-xs font-medium text-muted"
             >
               {highlight}
             </li>

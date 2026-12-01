@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 import { Container } from "@/components/ui/Container";
-import { site, socialLinks } from "@/content/site";
+import { person, socialLinks } from "@/content/site";
 
 // Com Cache Components, a data precisa ficar em um trecho cacheado.
 async function CurrentYear() {
@@ -16,7 +16,7 @@ async function CurrentYear() {
 // py-2: área de toque de 36px de altura. O espaçamento visual entre os links
 // continua o mesmo, porque a lista não tem mais `gap` vertical.
 const linkStyles =
-  "inline-flex items-center gap-2.5 py-2 text-sm tracking-wide text-muted transition-colors duration-300 hover:text-foreground";
+  "inline-flex items-center gap-2.5 py-2 text-sm font-medium text-muted transition-colors duration-300 hover:text-foreground";
 
 export function Footer() {
   return (
@@ -24,11 +24,11 @@ export function Footer() {
       <Container className="py-16 md:py-20">
         <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              {site.name}
+            <p className="font-display text-3xl leading-heading font-semibold tracking-heading sm:text-4xl">
+              {person.name}
               <span className="text-accent">.</span>
             </p>
-            <p className="mt-3 text-sm tracking-wide text-muted">{site.role}</p>
+            <p className="mt-3 text-sm leading-label font-medium text-muted">{person.role}</p>
           </div>
 
           <nav aria-label="Rodapé">
@@ -51,7 +51,7 @@ export function Footer() {
                       <span className="sr-only">(abre em nova aba)</span>
                     </a>
                   ) : (
-                    <span className="text-sm tracking-wide text-muted">
+                    <span className="text-sm font-medium text-muted">
                       {label} <span className="text-xs">(link pendente)</span>
                     </span>
                   )}
@@ -62,7 +62,6 @@ export function Footer() {
                   <MessageCircle
                     aria-hidden
                     className="size-4 shrink-0"
-                    strokeWidth={1.5}
                   />
                   Contato
                 </Link>
@@ -71,8 +70,8 @@ export function Footer() {
           </nav>
         </div>
 
-        <p className="mt-16 text-xs tracking-wide text-muted">
-          © <CurrentYear /> {site.name}. Todos os direitos reservados.
+        <p className="mt-16 text-xs text-muted">
+          © <CurrentYear /> {person.name}. Todos os direitos reservados.
         </p>
       </Container>
     </footer>

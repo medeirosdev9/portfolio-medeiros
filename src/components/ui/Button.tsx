@@ -21,7 +21,7 @@ type ButtonAsButton = ButtonStyleProps &
 export type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const baseStyles =
-  "inline-flex min-h-12 items-center justify-center gap-3 px-6 text-sm font-medium tracking-wide transition-colors duration-300 motion-reduce:transform-none! disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-3 px-6 text-sm font-medium transition-colors duration-300 motion-reduce:transform-none! disabled:pointer-events-none disabled:opacity-50";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary: "bg-accent text-background hover:bg-foreground",

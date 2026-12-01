@@ -10,6 +10,7 @@ import {
   technologyGroups,
 } from "@/content/technologies";
 import { cn } from "@/lib/cn";
+import { contentGrid } from "@/lib/layout";
 
 // Colunas por largura de tela. As classes ficam escritas por inteiro para o
 // Tailwind encontrá-las: forçam o início de uma nova linha (col-start-1).
@@ -51,14 +52,14 @@ function TechIcon({ icon }: { icon: TechnologyIcon }) {
 
   if (icon.kind === "api") {
     return (
-      <Webhook aria-hidden className="size-7 text-accent" strokeWidth={1.5} />
+      <Webhook aria-hidden className="size-7 text-accent" />
     );
   }
 
   return (
     <span
       aria-hidden
-      className="flex size-[30px] items-center justify-center border border-[#3a3a3a] font-display text-[10px] font-bold tracking-tight text-muted"
+      className="flex size-[30px] items-center justify-center border border-[#3a3a3a] font-display text-[10px] font-bold tracking-title text-muted"
     >
       {icon.text}
     </span>
@@ -81,9 +82,9 @@ export function Technologies() {
         {technologyGroups.map(({ title, items }) => (
           <Reveal
             key={title}
-            className="grid gap-6 border-t border-border py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10 md:py-10"
+            className={cn(contentGrid, "border-t border-border py-8 md:py-10")}
           >
-            <h3 className="text-sm tracking-wide text-muted md:pt-1">
+            <h3 className="text-sm leading-label font-medium text-muted md:pt-1">
               {title}
             </h3>
             <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
@@ -91,15 +92,20 @@ export function Technologies() {
                 <li
                   key={name}
                   style={{ "--brand": color } as CSSProperties}
+                  // Abaixo de 375px, só o espaço lateral diminui, para nomes
+                  // longos como "ServiceNow" não passarem da borda.
                   className={cn(
-                    "group flex flex-col items-start gap-5 border border-border bg-surface p-4 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--brand)_55%,var(--color-border))] motion-reduce:hover:translate-none",
+                    "group flex flex-col items-start gap-5 border border-border bg-surface p-4 max-[375px]:px-2 max-[360px]:px-1 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--brand)_55%,var(--color-border))] motion-reduce:hover:translate-none",
                     ...placementClasses(index, items.length),
                   )}
                 >
                   <span className="flex size-8 items-center justify-center">
                     <TechIcon icon={icon} />
                   </span>
-                  <span className="text-sm leading-5">{name}</span>
+                  {/* Abaixo de 340px, só o espaço lateral não basta. */}
+                  <span className="text-sm leading-label font-medium max-[340px]:text-[13px]">
+                    {name}
+                  </span>
                 </li>
               ))}
             </ul>

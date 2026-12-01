@@ -21,7 +21,7 @@ export function BrowserFrame({ label, children, className }: BrowserFrameProps) 
           <span className="size-2 rounded-full bg-[#2e2e2e]" />
           <span className="size-2 rounded-full bg-[#2e2e2e]" />
         </span>
-        <span className="mx-auto min-w-0 max-w-72 flex-1 truncate rounded-full bg-background px-3 py-0.5 text-center text-[11px] tracking-wide text-muted">
+        <span className="mx-auto min-w-0 max-w-72 flex-1 truncate rounded-full bg-background px-3 py-0.5 text-center text-[11px] font-medium text-muted">
           {label}
         </span>
         {/* Equilibra os três pontos para centralizar a barra de endereço. */}

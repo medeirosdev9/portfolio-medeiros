@@ -6,10 +6,10 @@ import type { ReactNode } from "react";
 // @theme em globals.css e precisam acompanhar qualquer mudança feita lá.
 export const ogColors = {
   background: "#0a0a0a",
-  foreground: "#f5f5f4",
-  muted: "#a3a3a3",
+  foreground: "#fafafa",
+  muted: "#adadad",
   border: "#262626",
-  accent: "#e2703a",
+  accent: "#f97316",
 };
 
 export const ogSize = { width: 1200, height: 630 };

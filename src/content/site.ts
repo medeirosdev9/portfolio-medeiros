@@ -1,8 +1,14 @@
 import type { BrandLogoName } from "@/components/icons/brands/logos";
 
-export const site = {
+// A pessoa é usada na apresentação, na autoria e nos dados estruturados.
+export const person = {
   name: "Gabriel Medeiros",
   role: "Software Developer",
+} as const;
+
+// Marca profissional.
+export const brand = {
+  name: "Medeiros Dev",
 } as const;
 
 export type NavLink = {

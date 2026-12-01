@@ -5,7 +5,7 @@ export function ConceptNotice({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "border-l border-accent pl-4 text-sm leading-6 text-muted",
+        "border-l border-accent pl-4 text-sm leading-body tracking-body text-muted",
         className,
       )}
     >

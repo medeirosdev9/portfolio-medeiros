@@ -7,7 +7,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
 import { Technologies } from "@/components/sections/Technologies";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { site, socialLinks } from "@/content/site";
+import { person, socialLinks } from "@/content/site";
 import { baseOpenGraph, siteDescription, siteTitle } from "@/lib/metadata";
 import { siteUrl } from "@/lib/site-url";
 
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: site.name,
-  jobTitle: site.role,
+  name: person.name,
+  jobTitle: person.role,
   url: siteUrl.href,
   sameAs: socialLinks.flatMap(({ url }) => (url ? [url] : [])),
 };
