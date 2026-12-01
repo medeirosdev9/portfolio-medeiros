@@ -1,17 +1,13 @@
 import { notFound } from "next/navigation";
 import { ImageResponse } from "next/og";
 import { getProject, projects } from "@/content/projects";
-import { person } from "@/content/site";
-import {
-  AccentDot,
-  OgFrame,
-  loadOgFonts,
-  ogColors,
-  ogRole,
-  ogSize,
-} from "@/lib/og";
+import { brand, person } from "@/content/site";
+import { OgFrame, OgLogo, loadOgFonts, ogColors, ogSize } from "@/lib/og";
 
-export const alt = `Projeto do portfólio de ${person.name}`;
+// Texto comum aos projetos: com generateImageMetadata, que permitiria um por
+// projeto, as imagens deixariam de ser geradas no build. O nome do projeto já
+// está no título (og:title).
+export const alt = `Projeto do portfólio de ${person.name}, ${brand.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
 
@@ -31,13 +27,8 @@ export default async function Image({
   return new ImageResponse(
     (
       <OgFrame
-        footerStart={
-          <span style={{ fontFamily: "Bricolage", letterSpacing: "-0.02em" }}>
-            {person.name}
-            <AccentDot />
-          </span>
-        }
-        footerEnd={ogRole}
+        footerStart={<OgLogo height={56} />}
+        footerEnd={`${person.name} · ${person.role}`}
       >
         <div style={{ display: "flex", fontSize: 30, color: ogColors.accent }}>
           {project.category}
@@ -47,9 +38,9 @@ export default async function Image({
             display: "flex",
             marginTop: 40,
             maxWidth: 1000,
-            fontFamily: "Bricolage",
+            fontFamily: "Outfit",
             fontSize: 112,
-            lineHeight: 1,
+            lineHeight: 1.04,
             letterSpacing: "-0.035em",
           }}
         >

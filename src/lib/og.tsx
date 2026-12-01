@@ -14,10 +14,6 @@ export const ogColors = {
 
 export const ogSize = { width: 1200, height: 630 };
 
-// Texto fixo: as imagens de compartilhamento ainda usam a identidade anterior
-// e não acompanham `person.role` até serem substituídas.
-export const ogRole = "Software Developer";
-
 // TTFs estáticos (licença OFL) usados só no build; o site usa next/font.
 // A leitura é síncrona: com Cache Components, uma leitura assíncrona de
 // arquivo impediria que as imagens fossem geradas no build.
@@ -25,8 +21,8 @@ const fontsDir = join(process.cwd(), "src/assets/fonts");
 
 const ogFonts = [
   {
-    name: "Bricolage",
-    data: readFileSync(join(fontsDir, "BricolageGrotesque-Bold.ttf")),
+    name: "Outfit",
+    data: readFileSync(join(fontsDir, "Outfit-Bold.ttf")),
     weight: 700 as const,
     style: "normal" as const,
   },
@@ -40,6 +36,20 @@ const ogFonts = [
 
 export function loadOgFonts() {
   return ogFonts;
+}
+
+// O SVG oficial, sem alterações, embutido como imagem. Ele vai direto para o
+// gerador, sem passar pelo otimizador do next/image.
+const logoSrc = `data:image/svg+xml;base64,${readFileSync(
+  join(process.cwd(), "public/brand/logo-dark.svg"),
+).toString("base64")}`;
+
+// A largura segue a proporção do viewBox original (357.67 x 100).
+export function OgLogo({ height }: { height: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- o ImageResponse só aceita <img>.
+    <img alt="" src={logoSrc} width={height * 3.5767} height={height} />
+  );
 }
 
 type OgFrameProps = {
@@ -69,7 +79,7 @@ export function OgFrame({ children, footerStart, footerEnd }: OgFrameProps) {
         style={{
           display: "flex",
           justifyContent: "space-between",
-          alignItems: "baseline",
+          alignItems: "center",
           borderTop: `1px solid ${ogColors.border}`,
           paddingTop: 32,
           fontSize: 28,
@@ -81,8 +91,4 @@ export function OgFrame({ children, footerStart, footerEnd }: OgFrameProps) {
       </div>
     </div>
   );
-}
-
-export function AccentDot({ children = "." }: { children?: string }) {
-  return <span style={{ color: ogColors.accent }}>{children}</span>;
 }
