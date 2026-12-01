@@ -1,9 +1,10 @@
 import { MessageCircle } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { Logo } from "@/components/brand/Logo";
 import { BrandLogo } from "@/components/icons/BrandLogo";
 import { Container } from "@/components/ui/Container";
-import { person, socialLinks } from "@/content/site";
+import { brand, person, socialLinks } from "@/content/site";
 
 // Com Cache Components, a data precisa ficar em um trecho cacheado.
 async function CurrentYear() {
@@ -24,16 +25,21 @@ export function Footer() {
       <Container className="py-16 md:py-20">
         <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-display text-3xl leading-heading font-semibold tracking-heading sm:text-4xl">
+            <Logo className="h-6" />
+            <p className="mt-6 text-sm leading-label font-medium">
               {person.name}
-              <span className="text-accent">.</span>
+              <span className="text-muted"> · {person.role}</span>
             </p>
-            <p className="mt-3 text-sm leading-label font-medium text-muted">{person.role}</p>
+            <p className="mt-3 text-sm leading-body tracking-body text-muted">
+              {brand.tagline}
+              <br />
+              {brand.location} | {brand.availability}
+            </p>
           </div>
 
           <nav aria-label="Rodapé">
-            {/* md:-mb-2 compensa o py-2 para alinhar a base do texto com o
-                cargo ao lado. */}
+            {/* md:-mb-2 compensa o py-2 para alinhar a base dos links com a
+                última linha ao lado. */}
             <ul className="flex flex-col md:-mb-2 md:flex-row md:gap-10">
               {socialLinks.map(({ label, url, icon }) => (
                 <li key={label}>

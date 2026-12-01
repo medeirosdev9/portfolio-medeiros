@@ -4,8 +4,9 @@ import { Menu, X } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
-import { navLinks, person } from "@/content/site";
+import { brand, navLinks } from "@/content/site";
 import { useActiveSection } from "@/hooks/useActiveSection";
 
 const MOBILE_MENU_ID = "menu-mobile";
@@ -51,15 +52,19 @@ export function Navbar() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      {/* 90%: sobre capturas claras, o fundo atrás da logo continua mais escuro
+          que #262626, o limite do manual da marca. */}
+      <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
         <Container className="flex h-16 items-center justify-between md:h-20">
+          {/* min-h-11: área de toque de 44px. O nome acessível começa com o
+              texto visível da logo, para comandos de voz. */}
           <Link
             href="/#inicio"
-            aria-label={`GM. ${person.name}, ir para o início`}
-            className="font-display text-2xl font-bold tracking-title"
+            aria-label={`m.dev, ${brand.name} — início`}
+            className="inline-flex min-h-11 items-center"
             onClick={() => setIsOpen(false)}
           >
-            GM<span className="text-accent">.</span>
+            <Logo loading="eager" className="h-6 md:h-7" />
           </Link>
 
           <nav aria-label="Principal" className="hidden lg:block">
@@ -74,7 +79,7 @@ export function Navbar() {
                     {link.label}
                     <span
                       aria-hidden
-                      className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-[current=location]:scale-x-100"
+                      className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-[current=location]:scale-x-100"
                     />
                   </Link>
                 </li>

@@ -9,6 +9,9 @@ export const person = {
 // Marca profissional.
 export const brand = {
   name: "Medeiros Dev",
+  tagline: "Desenvolvimento de sites e sistemas.",
+  location: "Jaraguá do Sul, SC",
+  availability: "Atendimento online",
 } as const;
 
 export type NavLink = {
