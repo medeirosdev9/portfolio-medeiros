@@ -7,6 +7,7 @@ import { PhoneFrame } from "@/components/projects/PhoneFrame";
 import { StatusBadge } from "@/components/projects/ProjectBadge";
 import { ProjectCapture } from "@/components/projects/ProjectCapture";
 import { ProjectLink } from "@/components/projects/ProjectLink";
+import { ProjectResults } from "@/components/projects/ProjectResults";
 import { SitePreview } from "@/components/projects/SitePreview";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -181,6 +182,14 @@ export default async function ProjectPage({
             </section>
           </div>
         </div>
+
+        {project.results && (
+          <ProjectResults
+            results={project.results}
+            headingClassName={headingStyles}
+            className="mt-24 md:mt-36"
+          />
+        )}
 
         <section aria-labelledby="galeria-titulo" className="mt-24 md:mt-36">
           <h2 id="galeria-titulo" className={headingStyles}>

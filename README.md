@@ -14,6 +14,8 @@ O site apresenta os serviços, as tecnologias, a formação, os projetos e os ca
 | Arena Futmais: site de uma arena de futebol society ([arenafutmais.com.br](https://arenafutmais.com.br/)) | Publicado | `/projetos/arena-futmais` |
 | Medeiros Climatização: plataforma web para uma empresa de climatização | Em desenvolvimento | `/projetos/medeiros-climatizacao` |
 
+A página do Arena Futmais apresenta a versão modernizada, publicada em dezembro de 2026, com uma seção de resultados técnicos datada e com as fontes das medições. O site não permite exibição em iframe, por isso a página não tem prévia interativa.
+
 A página do Medeiros Climatização separa o que está implementado do que está em desenvolvimento. As capturas das áreas internas mostram dados de teste.
 
 ## Tecnologias

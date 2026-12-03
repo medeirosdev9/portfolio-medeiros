@@ -10,6 +10,22 @@ export type ProjectCategory = "Projeto para cliente" | "Plataforma web";
 
 export type ProjectStatus = "published" | "in-development";
 
+export type ProjectMetric = {
+  value: string;
+  // Escala exibida ao lado do valor, como "/100". Omitida em notas como "A+".
+  outOf?: string;
+  label: string;
+};
+
+// Medições pontuais: a nota de rodapé registra a data e as fontes, porque os
+// valores podem mudar em medições futuras.
+export type ProjectResults = {
+  description: string;
+  metrics: ProjectMetric[];
+  details: string[];
+  note: string;
+};
+
 export const projectStatusLabels: Record<ProjectStatus, string> = {
   published: "Publicado",
   "in-development": "Em desenvolvimento",
@@ -39,6 +55,8 @@ export type Project = {
   // Omitidos até haver confirmação: não preencha com estimativas.
   year?: string;
   technologies?: string[];
+  // Só com medições verificadas.
+  results?: ProjectResults;
   // Só para projetos publicados.
   url?: string;
   hasPreview?: boolean;
@@ -59,49 +77,93 @@ export const projects: Project[] = [
     category: "Projeto para cliente",
     status: "published",
     summary:
-      "Site de uma arena de futebol society, com estrutura, eventos, galeria, horários e agendamento pelo WhatsApp.",
+      "Site institucional de uma arena de futebol society, desenvolvido com foco em experiência do usuário, desempenho e conversão de visitantes em clientes.",
     context:
-      "Site desenvolvido para a Arena Futmais, um espaço de futebol society que também recebe campeonatos e eventos.",
+      "Site oficial da Arena Futmais, um espaço de futebol society que também recebe campeonatos e eventos. Em dezembro de 2026, o site passou por uma modernização completa, publicada como uma nova versão.",
     objective:
-      "Apresentar a estrutura e os eventos da arena, informar horários e localização e levar o visitante ao agendamento pelo WhatsApp.",
+      "Apresentar a estrutura, os eventos e os horários da arena com uma experiência rápida e acessível em qualquer dispositivo, levando o visitante ao agendamento pelo WhatsApp.",
     features: [
-      "Navegação por seções em uma única página",
-      "Galeria de fotos com filtros por categoria",
-      "Horários de funcionamento",
-      "Perguntas frequentes",
-      "Localização com link para o Google Maps",
-      "Agendamento pelo WhatsApp",
+      "Identidade visual esportiva",
+      "Interface responsiva, com animações e microinterações",
+      "Galeria interativa com filtros por categoria e lightbox",
+      "Indicador do horário habitual de funcionamento, sem relação com a disponibilidade de reservas",
+      "Agendamento pelo WhatsApp e localização no Google Maps",
+      "Imagens otimizadas em WebP e AVIF",
+      "Cuidados com SEO, acessibilidade, desempenho e segurança",
     ],
-    highlights: ["Galeria com filtros", "Horários", "FAQ", "WhatsApp"],
+    highlights: [
+      "Design responsivo",
+      "Galeria interativa",
+      "Integração WhatsApp",
+      "SEO otimizado",
+    ],
     cover: {
       src: "/projects/arena-futmais/cover.webp",
-      alt: "Seção de apresentação do site da Arena Futmais, com a foto da fachada.",
+      alt: "Abertura do site da Arena Futmais, com o título Futebol Society, o botão de agendamento pelo WhatsApp e a faixa de horários sobre a foto da quadra.",
       device: "desktop",
     },
     gallery: [
       {
         src: "/projects/arena-futmais/desktop-2.webp",
-        alt: "Seção de horários e agendamento do site da Arena Futmais.",
+        alt: "Seção de estrutura, com fotos da quadra coberta e do gramado sintético.",
         device: "desktop",
       },
       {
         src: "/projects/arena-futmais/desktop-3.webp",
-        alt: "Seção de localização do site da Arena Futmais, com vista aérea.",
+        alt: "Galeria de fotos com filtros por categoria: Todas, Nossa Arena, Campeonatos, Eventos e Momentos Especiais.",
+        device: "desktop",
+      },
+      {
+        src: "/projects/arena-futmais/desktop-4.webp",
+        alt: "Seção de horários e agendamento, com a tabela de funcionamento, o indicador de horário habitual e o botão de consulta pelo WhatsApp.",
         device: "desktop",
       },
       {
         src: "/projects/arena-futmais/mobile-1.webp",
-        alt: "Seção de apresentação do site da Arena Futmais em tela de celular.",
+        alt: "Abertura do site da Arena Futmais em tela de celular.",
         device: "mobile",
       },
       {
         src: "/projects/arena-futmais/mobile-2.webp",
-        alt: "Seção de horários do site da Arena Futmais em tela de celular.",
+        alt: "Galeria de fotos em tela de celular, com os filtros e as fotos em duas colunas.",
         device: "mobile",
       },
     ],
+    galleryNote:
+      "Capturas da versão publicada em dezembro de 2026. O indicador de funcionamento aparece como estava no momento da captura.",
+    responsiveNote:
+      "No celular, o conteúdo fica em uma coluna, a navegação passa para um menu e o botão de agendamento pelo WhatsApp acompanha a rolagem. Abaixo, a abertura e a galeria.",
+    statusBarColor: "#0d1f16",
+    year: "2026",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lucide Icons",
+      "Sharp",
+      "Netlify",
+    ],
+    results: {
+      description:
+        "Uma experiência otimizada para diferentes dispositivos, com foco em velocidade, visibilidade e segurança.",
+      metrics: [
+        { value: "97", outOf: "/100", label: "Performance mobile" },
+        { value: "100", outOf: "/100", label: "Performance desktop" },
+        { value: "100", outOf: "/100", label: "SEO" },
+        { value: "A+", label: "Security Headers" },
+      ],
+      details: [
+        "100 em acessibilidade",
+        "100 em boas práticas",
+        "38 testes automatizados aprovados",
+        "0 vulnerabilidades identificadas pelo npm audit",
+      ],
+      note: "Resultados registrados em 03/12/2026. PageSpeed Insights, Security Headers e validações técnicas do projeto.",
+    },
+    // Sem prévia interativa: os cabeçalhos de segurança do site impedem a
+    // exibição em iframe.
     url: "https://arenafutmais.com.br/",
-    hasPreview: true,
   },
   {
     slug: "medeiros-climatizacao",
